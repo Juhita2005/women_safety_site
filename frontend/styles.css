@@ -1,0 +1,15 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff8f8, #ffeaea);
+}
+
+.btn-danger {
+  font-size: 1.5rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b30000;
+  transform: scale(1.05);
+}
