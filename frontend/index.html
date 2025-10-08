@@ -9,44 +9,82 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- 🌸 Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+<body>
+  <!-- 🌸 Unified Pastel Navbar -->
+  <nav class="navbar navbar-expand-lg" style="background-color:#494850;">
     <div class="container">
-      <a class="navbar-brand fw-bold text-white" href="#">Women Safety</a>
+      <a class="navbar-brand fw-bold text-white" href="index.html">Women Safety Alert</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="helpline.html">Helplines</a></li>
-          <li class="nav-item"><a class="nav-link" href="rights.html">Women Rights</a></li>
-          <li class="nav-item"><a class="nav-link" href="quotes.html">Quotes</a></li>
-          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="helpline.html">Helplines</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="rights.html">Women Rights</a></li>
+
+          <!-- Login/Register shown if not logged in -->
+          <li class="nav-item" id="loginNav"><a class="nav-link text-white" href="login.html">Login</a></li>
+          <li class="nav-item" id="registerNav"><a class="nav-link text-white" href="register.html">Register</a></li>
+
+          <!-- Profile picture + Logout shown if logged in -->
+          <li class="nav-item dropdown" id="profileNav" style="display:none;">
+            <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+              <img src="profile.png" alt="Profile" width="32" height="32" class="rounded-circle">
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutLink">Logout</a></li>
+            </ul>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- 🆘 Emergency Section -->
-  <div class="container text-center my-auto">
-    <h1 class="mt-5 fw-bold text-danger">Your Safety Matters!</h1>
-    <p class="lead">Press the button below to send an instant alert to your trusted contacts.</p>
+  <!-- 🌼 Hero Section -->
+  <div class="container text-center mt-5">
+    <h1 class="fw-bold" style="color:#2C2C34;">Your Safety Matters!</h1>
+    <p class="lead" style="color:#494850;">Press the button below to send an instant alert to your trusted contacts.</p>
 
-    <a href="emergency.html" class="btn btn-lg btn-danger shadow mt-4 px-5 py-3 fw-bold">
+    <a href="emergency.html" class="btn btn-lg shadow mt-4 px-5 py-3 fw-bold"
+       style="background-color:#B18FCF; color:white; border:none;">
       🚨 EMERGENCY
     </a>
   </div>
 
-  <!-- 🌺 Footer -->
-  <footer class="mt-auto bg-danger text-white text-center py-3">
+  <!-- 🌷 Footer -->
+  <footer class="mt-5 py-3 text-center text-white" style="background-color:#494850;">
     <p class="mb-0">© 2025 Women Safety Alert | Stay Aware. Stay Safe.</p>
   </footer>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS: Navbar login/logout visibility -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userId = localStorage.getItem("userId");
+      const loginNav = document.getElementById("loginNav");
+      const registerNav = document.getElementById("registerNav");
+      const profileNav = document.getElementById("profileNav");
+      const logoutLink = document.getElementById("logoutLink");
+
+      if (userId) {
+        loginNav.style.display = "none";
+        registerNav.style.display = "none";
+        profileNav.style.display = "block";
+      }
+
+      if (logoutLink) {
+        logoutLink.addEventListener("click", () => {
+          localStorage.clear();
+          window.location.href = "login.html";
+        });
+      }
+    });
+  </script>
 </body>
 </html>

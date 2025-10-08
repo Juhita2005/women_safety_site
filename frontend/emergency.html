@@ -1,18 +1,114 @@
-<button id="emergencyBtn" class="btn btn-danger btn-lg">EMERGENCY!</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Alert | Women Safety Alert</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-<script>
-document.getElementById('emergencyBtn').addEventListener('click', () => {
-  navigator.geolocation.getCurrentPosition((pos) => {
-    const data = {
-      latitude: pos.coords.latitude,
-      longitude: pos.coords.longitude,
-      userId: localStorage.getItem('userId')
-    };
-    fetch('http://localhost:5000/api/alert/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(res => alert('Alert sent to your trusted contacts!'));
-  });
-});
-</script>
+<body style="background: linear-gradient(135deg, #E8E3F0, #D8D8F6); color:#2C2C34;" class="d-flex flex-column min-vh-100">
+
+  <!-- 🌸 Unified Navbar -->
+  <nav class="navbar navbar-expand-lg" style="background-color:#494850;">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="index.html">Women Safety Alert</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="helpline.html">Helplines</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="rights.html">Women Rights</a></li>
+
+          <li class="nav-item" id="loginNav"><a class="nav-link text-white" href="login.html">Login</a></li>
+          <li class="nav-item" id="registerNav"><a class="nav-link text-white" href="register.html">Register</a></li>
+
+          <li class="nav-item dropdown" id="profileNav" style="display:none;">
+            <a class="nav-link dropdown-toggle text-white" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+              <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="Profile" width="32" height="32" class="rounded-circle">
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutLink">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🚨 Emergency Dashboard -->
+  <div class="container text-center my-auto py-5">
+    <h1 class="fw-bold display-5 mb-3" style="color:#2C2C34;">Emergency Dashboard</h1>
+    <p class="lead mb-4" style="color:#494850;">Press the button below to send an instant alert with your live location.</p>
+
+    <button id="emergencyBtn" class="btn btn-lg fw-bold shadow-lg border-0 px-5 py-3"
+      style="background-color:#B18FCF; color:white; border-radius:50px;">
+      🚨 SEND ALERT
+    </button>
+
+    <div class="mt-4">
+      <a href="contacts.html" class="btn btn-outline-dark me-2" style="border-radius:30px;">Manage Contacts</a>
+      <a href="index.html" class="btn btn-outline-dark" style="border-radius:30px;">Back to Home</a>
+    </div>
+
+    <!-- Optional: Future Live Map -->
+    <div id="map" style="height: 350px; width: 100%; border-radius: 20px; margin-top: 40px; display:none;"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center text-white mt-auto" style="background-color:#494850;">
+    <p class="mb-0">Stay Safe. Stay Strong. © 2025 Women Safety Alert</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 🚨 Emergency Alert Logic -->
+  <script>
+    document.getElementById('emergencyBtn').addEventListener('click', () => {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const data = {
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          userId: localStorage.getItem('userId')
+        };
+        fetch('http://localhost:5000/api/alert/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        }).then(() => alert('🚨 Alert sent to your trusted contacts!'));
+      });
+    });
+  </script>
+
+  <!-- Navbar login/logout logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userId = localStorage.getItem("userId");
+      const loginNav = document.getElementById("loginNav");
+      const registerNav = document.getElementById("registerNav");
+      const profileNav = document.getElementById("profileNav");
+      const logoutLink = document.getElementById("logoutLink");
+
+      if (userId) {
+        loginNav.style.display = "none";
+        registerNav.style.display = "none";
+        profileNav.style.display = "block";
+      }
+
+      if (logoutLink) {
+        logoutLink.addEventListener("click", () => {
+          localStorage.clear();
+          window.location.href = "login.html";
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
