@@ -78,19 +78,32 @@ if (window.location.pathname.endsWith("contacts.html")) {
 
 document.getElementById("uploadForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const file = document.getElementById("profilePic").files[0];
+  const fileInput = document.getElementById("profilePic");
+  const file = fileInput.files[0];
+  if (!file) return alert("Please select a file first.");
+
   const userId = localStorage.getItem("userId");
   const formData = new FormData();
   formData.append("profilePic", file);
 
-  const res = await fetch(`http://localhost:5000/api/user/upload/${userId}`, {
-    method: "POST",
-    body: formData
-  });
-  const data = await res.json();
-  if (data.success) {
-    document.getElementById("profileImg").src = `http://localhost:5000${data.path}`;
-    alert("✅ Profile picture updated!");
+  try {
+    const res = await fetch(`http://localhost:5000/api/user/upload/${userId}`, {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      // ✅ Fix preview path to absolute URL
+      document.getElementById("profileImg").src = `http://localhost:5000${data.path}`;
+      alert("✅ Profile picture updated successfully!");
+    } else {
+      alert("⚠️ Upload failed.");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error uploading file. Check backend console for details.");
   }
 });
+
 

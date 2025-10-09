@@ -33,13 +33,22 @@ const upload = multer({ storage });
 app.use('/uploads', express.static('uploads'));
 
 // ✅ Profile picture upload route
-app.post('/api/user/upload/:id', upload.single('profilePic'), async (req, res) => {
-  try {
+app.post('/api/users/upload/:id', upload.single('profilePic'), async (req, res) => {
+    try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No file uploaded' });
+    }
+
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { profilePic: `/uploads/${req.file.filename}` },
       { new: true }
     );
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
     res.json({ success: true, path: user.profilePic });
   } catch (err) {
     console.error(err);

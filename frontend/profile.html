@@ -121,52 +121,97 @@
         });
       }
     });
+   
+document.addEventListener("DOMContentLoaded", () => {
+  const savePassBtn = document.getElementById("savePass");
+  if (!savePassBtn) return;
 
-    // Save password button handler
-  document.getElementById("savePass")?.addEventListener("click", async (e) => {
+  savePassBtn.addEventListener("click", async (e) => {
     e.preventDefault();
     const userId = localStorage.getItem("userId");
     const oldPassword = document.getElementById("oldPass").value.trim();
     const newPassword = document.getElementById("newPass").value.trim();
-    const passMsg = document.getElementById("passMsg");
 
-    // Basic client-side checks
     if (!oldPassword || !newPassword) {
-      passMsg.style.display = "block";
-      passMsg.textContent = "Please enter both fields.";
+      alert("Please enter both old and new passwords.");
       return;
     }
-    if (newPassword.length < 6) {
-      passMsg.style.display = "block";
-      passMsg.textContent = "New password must be at least 6 characters.";
-      return;
-    }
-    passMsg.style.display = "none";
 
     try {
+      // ✅ Corrected endpoint: /api/users/changePassword/:id
       const res = await fetch(`http://localhost:5000/api/users/changePassword/${userId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ oldPassword, newPassword })
+        body: JSON.stringify({ oldPassword, newPassword }),
       });
+
       const data = await res.json();
-      // success or failure message displayed from server
       alert(data.message || "Response received");
-      if (res.ok) {
-        // close modal (Bootstrap)
-        const modalEl = document.getElementById('passwordModal');
+
+      // ✅ Close modal if success
+      if (data.message && data.message.includes("success")) {
+        const modalEl = document.getElementById("passwordModal");
         const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
         modal.hide();
 
-        // clear inputs
+        // Clear inputs
         document.getElementById("oldPass").value = "";
         document.getElementById("newPass").value = "";
       }
     } catch (err) {
       console.error(err);
-      alert("Error contacting server. Is the backend running?");
+      alert("⚠️ Error connecting to server.");
     }
   });
+});
+
+
+
+  //   // Save password button handler
+  // document.getElementById("savePass")?.addEventListener("click", async (e) => {
+  //   e.preventDefault();
+  //   const userId = localStorage.getItem("userId");
+  //   const oldPassword = document.getElementById("oldPass").value.trim();
+  //   const newPassword = document.getElementById("newPass").value.trim();
+  //   const passMsg = document.getElementById("passMsg");
+
+  //   // Basic client-side checks
+  //   if (!oldPassword || !newPassword) {
+  //     passMsg.style.display = "block";
+  //     passMsg.textContent = "Please enter both fields.";
+  //     return;
+  //   }
+  //   if (newPassword.length < 6) {
+  //     passMsg.style.display = "block";
+  //     passMsg.textContent = "New password must be at least 6 characters.";
+  //     return;
+  //   }
+  //   passMsg.style.display = "none";
+
+  //   try {
+  //     const res = await fetch(`http://localhost:5000/api/users/changePassword/${userId}`, {
+  //       method: "PUT",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({ oldPassword, newPassword })
+  //     });
+  //     const data = await res.json();
+  //     // success or failure message displayed from server
+  //     alert(data.message || "Response received");
+  //     if (res.ok) {
+  //       // close modal (Bootstrap)
+  //       const modalEl = document.getElementById('passwordModal');
+  //       const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+  //       modal.hide();
+
+  //       // clear inputs
+  //       document.getElementById("oldPass").value = "";
+  //       document.getElementById("newPass").value = "";
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     alert("Error contacting server. Is the backend running?");
+  //   }
+  // });
   </script>
 
   <script>
@@ -207,6 +252,51 @@
     </div>
   </div>
 </div>
+<script>
+// ✅ Handle profile picture upload
+const uploadForm = document.getElementById('uploadForm');
+if (uploadForm) {
+  uploadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fileInput = document.getElementById('profilePic');
+    const file = fileInput.files[0];
+    const userId = localStorage.getItem('userId');
+
+    if (!file) return alert('Please select a file first!');
+    if (!userId) return alert('User not logged in.');
+
+    const formData = new FormData();
+    formData.append('profilePic', file);
+
+    try {
+      const res = await fetch(`http://localhost:5000/api/users/upload/${userId}`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('profileImg').src = `http://localhost:5000${data.path}`;
+        localStorage.setItem('profilePic', data.path);
+        alert('✅ Profile picture updated!');
+      } else {
+        alert('⚠️ Upload failed.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error connecting to server.');
+    }
+  });
+}
+
+// ✅ Display saved image from localStorage on load
+document.addEventListener("DOMContentLoaded", () => {
+  const profilePic = localStorage.getItem('profilePic');
+  if (profilePic) {
+    document.getElementById('profileImg').src = `http://localhost:5000${profilePic}`;
+  }
+});
+</script>
 
 
 
